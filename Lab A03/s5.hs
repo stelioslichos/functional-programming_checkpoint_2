@@ -5,7 +5,7 @@ mergeSort []  = []
 mergeSort [x] = [x]
 mergeSort ls  = merge (mergeSort left) (mergeSort right)
     where
-        (left, right) = splitAt (length ls `div` 2) ls
+        (left, right) = splitAt (length ls `div` 2) ls -- tuple unpacking?
 
 merge :: [Int] -> [Int] -> [Int]
 merge [] ys = ys

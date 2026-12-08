@@ -13,7 +13,7 @@ balance (Node Black                          -- Left-Left
             (Node Red x@(Node Red _ _ _) pValue pRight)
             gValue
             (Node Red uLeft uValue uRight)) =
-        Node Red
+        Node Red                                           -- Re-colour
             (Node Black x pValue pRight)
             gValue
             (Node Black uLeft uValue uRight) -- Left-Left
@@ -21,7 +21,7 @@ balance (Node Black                          -- Left-Right
             (Node Red pLeft pValue x@(Node Red _ _ _))
             gValue
             (Node Red uLeft uValue uRight)) =
-        Node Red
+        Node Red                                           -- Re-colour
             (Node Black pLeft pValue x)
             gValue
             (Node Black uLeft uValue uRight) -- Left-Right
@@ -29,7 +29,7 @@ balance (Node Black                          -- Right-Left
             (Node Red uLeft uValue uRight)
             gValue
             (Node Red x@(Node Red _ _ _) pValue pRight)) =
-        Node Red
+        Node Red                                           -- Re-colour
             (Node Black uLeft uValue uRight)
             gValue
             (Node Black x pValue pRight)     -- Right-Left
@@ -37,15 +37,16 @@ balance (Node Black                          -- Right-Right
             (Node Red uLeft uValue uRight)                
             gValue                                        
             (Node Red pLeft pValue x@(Node Red _ _ _))) = 
-        Node Red                                          
+        Node Red                                           -- Re-colour     
             (Node Black uLeft uValue uRight)              
             gValue                                        
             (Node Black pLeft pValue x)      -- Right-Right
+------------------------------------------------------------------------------------------------
 balance (Node Black                          -- Right-Right
             gLeft
             gValue
             (Node Red pLeft pValue x@(Node Red _ _ _))) =
-        Node Black
+        Node Black                                         -- Rotation
             (Node Red gLeft gValue pLeft)
             pValue
             x                                -- Right-Right
@@ -53,7 +54,7 @@ balance (Node Black                          -- Left-Left
             (Node Red x@(Node Red _ _ _) pValue pRight)
             gValue
             gRight) =
-        Node Black
+        Node Black                                         -- Rotation
             x
             pValue
             (Node Red pRight gValue gRight) -- Left-Left
@@ -61,7 +62,7 @@ balance (Node Black                         -- Left-Right
             (Node Red pLeft pValue (Node Red xLeft xValue xRight))
             gValue
             gRight) =
-        Node Black
+        Node Black                                         -- Rotation
             (Node Red pLeft pValue xLeft)
             xValue
             (Node Red xRight gValue gRight) -- Left-Right
@@ -69,7 +70,7 @@ balance (Node Black                         -- Right-Left
             gLeft
             gValue
             (Node Red (Node Red xLeft xValue xRight) pValue pRight)) =
-        Node Black
+        Node Black                                         -- Rotation
             (Node Red gLeft gValue xLeft)
             xValue
             (Node Red xRight pValue pRight) -- Right-Left
